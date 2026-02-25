@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <!-- 1. Prime Number -->
+<script>
+  let num = Number(prompt("Enter a number:"));
+  let isPrime = true;
+
+  if (num <= 1) {
+    isPrime = false;
+  } else {
+    for (let i = 2; i <= Math.sqrt(num); i++) {
+      if (num % i === 0) {
+        isPrime = false;
+        break;
+      }
+    }
+  }
+
+  if (isPrime) {
+    console.log(num + " is a Prime Number");
+  } else {
+    console.log(num + " is NOT a Prime Number");
+  }
+</script>
+
+<!-- 2. Prime Factors -->
+<script>
+  let number = Number(prompt("Enter a number:"));
+
+  console.log("Prime Factors are:");
+
+  for (let i = 2; i <= number; i++) {
+    while (number % i === 0) {
+      console.log(i);
+      number = number / i;
+    }
+  }
+</script>
+
+<!-- 3. Armstrong Number -->
+<script>
+  let num1 = Number(prompt("Enter a number:"));
+  let original = num1;
+  let sum = 0;
+  let digits = num1.toString().length;
+
+  while (num1 > 0) {
+    let digit = num1 % 10;
+    sum += Math.pow(digit, digits);
+    num1 = Math.floor(num1 / 10);
+  }
+
+  if (sum === original) {
+    console.log(original + " is an Armstrong Number");
+  } else {
+    console.log(original + " is NOT an Armstrong Number");
+  }
+</script>
+
+<!-- 4. Palindrome Number -->
+<script>
+  let num2 = prompt("Enter a number:");
+  let reversed = num2.split("").reverse().join("");
+
+  if (num2 === reversed) {
+    console.log(num2 + " is a Palindrome Number");
+  } else {
+    console.log(num2 + " is NOT a Palindrome Number");
+  }
+</script>
+
+<!-- 5. Sum and Reverse of 5-digit number -->
+<script>
+  let num3 = prompt("Enter a 5-digit number:");
+
+  let sumDigits = 0;
+  let temp = Number(num3);
+
+  while (temp > 0) {
+    sumDigits += temp % 10;
+    temp = Math.floor(temp / 10);
+  }
+
+  let reverseNum = num3.split("").reverse().join("");
+
+  console.log("Sum of digits =", sumDigits);
+  console.log("Reversed number =", reverseNum);
+</script>
+</body>
+</html>
